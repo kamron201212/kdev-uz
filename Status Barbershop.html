@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Status Barbershop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #09090b; }
+        .font-title { font-family: 'Syne', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .service-card.selected { border-color: #f59e0b !important; background-color: rgba(245,158,11,0.1) !important; }
+        
+        @media (max-width: 480px){
+            .date-btn { width: 3.5rem !important; height: 4rem !important; }
+            .time-btn { font-size: 0.7rem !important; padding: 0.5rem 0.25rem !important; }
+            .service-card .text-sm { font-size: 0.75rem; }
+            .service-card .text-xs { font-size: 0.65rem; }
+        }
+        @media (max-width: 640px) {
+            .time-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+        }
+    </style>
+</head>
+<body class="text-zinc-100 min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 overflow-x-hidden relative">
+
+    <!-- Фоновое свечение -->
+    <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-amber-500/10 blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-amber-600/10 blur-[120px] pointer-events-none"></div>
+
+    <!-- Основная карточка -->
+    <div class="w-full max-w-md bg-zinc-900/90 border border-zinc-800/80 rounded-3xl p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl relative z-10">
+        
+        <!-- Статус и локация -->
+        <div class="flex justify-between items-center mb-4 sm:mb-6 gap-2 flex-wrap">
+            <div class="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-[9px] sm:text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">Онлайн-запись</span>
+            </div>
+            <div class="text-zinc-500 text-xs sm:text-sm">
+                <i class="fa-solid fa-location-dot text-amber-500 mr-1"></i>
+                <a href="#" class="hover:text-amber-400 transition">Адрес</a>
+            </div>
+        </div>
+
+        <!-- Профиль барбера -->
+        <div class="text-center mb-6 sm:mb-8">
+            <div class="relative w-20 h-20 sm:w-28 sm:h-28 mx-auto mb-3 sm:mb-4 group">
+                <div class="absolute inset-0 rounded-full bg-gradient-to-r from-amber-500 to-yellow-600 blur-md opacity-40 group-hover:opacity-75"></div>
+                <img src="/img/b3c4ef.png" class="relative w-full h-full object-cover rounded-full border-2 border-zinc-800" onerror="this.src='https://placehold.co/200x200/1f1f2e/amber?text=D'">
+            </div>
+            <h1 class="text-xl sm:text-3xl font-title font-extrabold text-white mb-1 uppercase">DAMIR AKHMEDJANOV</h1>
+            <p class="text-zinc-400 text-xs sm:text-sm">Топ-барбер в Самарканде • Опыт 15 лет • Идеальные фейды</p>
+        </div>
+
+        <!-- Соцсети -->
+        <div class="flex gap-2 sm:gap-3 mb-6 sm:mb-8">
+            <a href="#" class="flex-1 flex items-center justify-center gap-1 sm:gap-2 bg-zinc-800/50 hover:bg-zinc-800 border border-zinc-800 py-2 sm:py-3 rounded-xl text-xs sm:text-sm"><i class="fa-brands fa-instagram text-pink-500 text-base sm:text-lg"></i> Instagram</a>
+            <a href="#" class="flex-1 flex items-center justify-center gap-1 sm:gap-2 bg-zinc-800/50 hover:bg-zinc-800 border border-zinc-800 py-2 sm:py-3 rounded-xl text-xs sm:text-sm"><i class="fa-brands fa-telegram text-amber-500 text-base sm:text-lg"></i> Telegram</a>
+        </div>
+
+        <!-- Блок записи -->
+        <div class="bg-zinc-950/60 border border-zinc-800/50 rounded-2xl p-3 sm:p-5">
+            <h3 class="text-base sm:text-lg font-bold text-amber-500 mb-3 sm:mb-4"><i class="fa-solid fa-calendar-days"></i> Быстрая запись</h3>
+
+            <!-- Услуги (макс. 2) -->
+            <div class="mb-4 sm:mb-5">
+                <label class="block text-[9px] sm:text-[10px] font-bold text-zinc-500 uppercase mb-1 sm:mb-2">1. Услуги (макс. 2)</label>
+                <div class="grid grid-cols-1 gap-2">
+                    <button type="button" data-service='{"name":"Комбо (Стрижка + Борода)","price":100000,"duration":60}' class="service-card flex justify-between items-center bg-zinc-900 border border-zinc-800/80 p-2 sm:p-3 rounded-xl">
+                        <div><div class="font-semibold text-xs sm:text-sm">Комбо (Стрижка + Борода)</div><div class="text-[9px] sm:text-[11px] text-zinc-500">60 мин</div></div>
+                        <span class="text-amber-500 font-bold text-xs sm:text-sm">100 000 сум</span>
+                    </button>
+                    <button type="button" data-service='{"name":"Мужская стрижка","price":50000,"duration":45}' class="service-card flex justify-between items-center bg-zinc-900 border border-zinc-800/80 p-2 sm:p-3 rounded-xl">
+                        <div><div class="font-semibold text-xs sm:text-sm">Мужская стрижка</div><div class="text-[9px] sm:text-[11px] text-zinc-500">45 мин</div></div>
+                        <span class="text-amber-500 font-bold text-xs sm:text-sm">50 000 сум</span>
+                    </button>
+                    <button type="button" data-service='{"name":"Уход за лицом","price":50000,"duration":30}' class="service-card flex justify-between items-center bg-zinc-900 border border-zinc-800/80 p-2 sm:p-3 rounded-xl">
+                        <div><div class="font-semibold text-xs sm:text-sm">Уход за лицом</div><div class="text-[9px] sm:text-[11px] text-zinc-500">30 мин</div></div>
+                        <span class="text-amber-500 font-bold text-xs sm:text-sm">50 000 сум</span>
+                    </button>
+                </div>
+                <div id="servicesSummary" class="mt-2 text-[10px] sm:text-xs text-zinc-400 text-center"></div>
+            </div>
+
+            <!-- Дата -->
+            <div class="mb-4 sm:mb-5">
+                <label class="block text-[9px] sm:text-[10px] font-bold text-zinc-500 uppercase mb-1 sm:mb-2">2. День</label>
+                <div class="flex gap-1 sm:gap-2 overflow-x-auto no-scrollbar pb-1" id="datePickerContainer"></div>
+            </div>
+
+            <!-- Время -->
+            <div class="mb-5 sm:mb-6">
+                <label class="block text-[9px] sm:text-[10px] font-bold text-zinc-500 uppercase mb-1 sm:mb-2">3. Время (до 22:00)</label>
+                <div class="grid grid-cols-3 sm:grid-cols-4 gap-1 sm:gap-2" id="timeGrid"></div>
+            </div>
+
+            <!-- Имя и контакт -->
+            <div class="mb-3 sm:mb-4">
+                <input type="text" id="clientName" placeholder="Ваше имя *" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-white">
+            </div>
+            <div class="mb-5 sm:mb-6">
+                <input type="text" id="clientContact" placeholder="Телефон или Telegram @username *" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-white">
+                <p class="text-[8px] sm:text-[9px] text-zinc-500 mt-1">Для уведомления об отмене</p>
+            </div>
+
+            <button onclick="submitBooking()" class="w-full bg-amber-500 hover:bg-amber-600 text-black font-bold py-2.5 sm:py-3 rounded-xl uppercase text-sm sm:text-base">ПОДТВЕРДИТЬ ЗАПИСЬ</button>
+        </div>
+
+        <div class="mt-5 sm:mt-6 pt-3 sm:pt-4 border-t border-zinc-800/60 text-center">
+            <button onclick="showAdminLogin()" class="text-zinc-600 text-[9px] sm:text-[10px] uppercase">Панель владельца</button>
+        </div>
+    </div>
+
+    <!-- Модалка логина -->
+    <div id="adminLoginModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 w-full max-w-sm">
+            <h3 class="text-base sm:text-lg font-bold text-white mb-4">Вход владельца</h3>
+            <input type="password" id="adminPassword" placeholder="Пароль" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2 text-white mb-4 text-sm">
+            <div class="flex gap-3">
+                <button onclick="closeAdminLogin()" class="flex-1 py-2 bg-zinc-800 rounded-xl text-sm">Отмена</button>
+                <button onclick="checkAdminPassword()" class="flex-1 py-2 bg-amber-500 text-black font-bold rounded-xl text-sm">Войти</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Админ панель -->
+    <div id="adminPanel" class="hidden fixed inset-0 bg-black/95 backdrop-blur-sm z-50 overflow-y-auto p-3 sm:p-4">
+        <div class="max-w-2xl mx-auto bg-zinc-900 border border-zinc-800 rounded-3xl p-4 sm:p-6">
+            <div class="flex justify-between mb-4">
+                <h2 class="text-lg sm:text-xl font-bold text-amber-500">Все записи</h2>
+                <button onclick="closeAdminPanel()" class="text-white text-2xl">&times;</button>
+            </div>
+            <div id="adminBookingsList" class="space-y-3"></div>
+            <button onclick="closeAdminPanel()" class="w-full mt-4 py-2 bg-zinc-800 rounded-xl text-sm">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Модалка успеха -->
+    <div id="successModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 max-w-sm w-full text-center">
+            <i class="fa-solid fa-check-circle text-emerald-500 text-4xl sm:text-5xl mb-3"></i>
+            <h2 class="text-lg sm:text-xl font-bold text-white mb-2">Запись оформлена</h2>
+            <div class="bg-zinc-800 p-3 rounded-xl text-left text-xs sm:text-sm mb-4">
+                <p><span class="text-zinc-400">Услуги:</span> <span id="summaryServices" class="text-white"></span></p>
+                <p><span class="text-zinc-400">Дата и время:</span> <span id="summaryDateTime" class="text-amber-500"></span></p>
+                <p><span class="text-zinc-400">Клиент:</span> <span id="summaryName" class="text-white"></span></p>
+                <p><span class="text-zinc-400">Контакт:</span> <span id="summaryContact" class="text-white"></span></p>
+            </div>
+            <div class="flex flex-col gap-2">
+                <button onclick="closeModal()" class="text-zinc-400 text-xs sm:text-sm">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- НАСТРОЙКИ ----------
+        const ADMIN_PASSWORD = "admin123";
+        const MASTER_TG = "alex_barber";   // ЗАМЕНИТЕ НА СВОЙ TELEGRAM USERNAME
+        const workHours = ["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00"];
+
+        let selectedServices = [];
+        let selectedDate = "";
+        let selectedTime = "";
+        let adminVisible = false;
+
+        // ---------- УСЛУГИ ----------
+        function updateServicesSummary() {
+            let div = document.getElementById('servicesSummary');
+            if (!selectedServices.length) { div.innerHTML = '<span class="text-red-400">Выберите услугу</span>'; return; }
+            let total = selectedServices.reduce((s,it)=>s+it.price,0);
+            let names = selectedServices.map(s=>s.name).join(' + ');
+            div.innerHTML = `<span class="text-emerald-400">${names}</span> | <span class="text-amber-400">${total.toLocaleString()} сум</span>`;
+        }
+
+        function initServices() {
+            document.querySelectorAll('.service-card').forEach(btn => {
+                btn.onclick = () => {
+                    let srv = JSON.parse(btn.dataset.service);
+                    let idx = selectedServices.findIndex(s => s.name === srv.name);
+                    if (idx !== -1) {
+                        selectedServices.splice(idx,1);
+                        btn.classList.remove('selected');
+                    } else {
+                        if (selectedServices.length >= 2) { alert("Максимум 2 услуги"); return; }
+                        selectedServices.push(srv);
+                        btn.classList.add('selected');
+                    }
+                    updateServicesSummary();
+                };
+            });
+        }
+
+        // ---------- ХРАНИЛИЩЕ ----------
+        function getBookings() { return JSON.parse(localStorage.getItem('barberBookingsFinal') || '[]'); }
+        function saveBookings(b) { localStorage.setItem('barberBookingsFinal', JSON.stringify(b)); }
+        function addBooking(b) { let list = getBookings(); list.push(b); saveBookings(list); }
+        function getBookedTimes(date) { return getBookings().filter(b=>b.date===date).map(b=>b.time); }
+
+        // ---------- ДАТЫ ----------
+        function generateDates() {
+            let container = document.getElementById('datePickerContainer');
+            container.innerHTML = '';
+            let days = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+            let months = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+            let today = new Date();
+            for (let i=0;i<7;i++) {
+                let d = new Date(); d.setDate(today.getDate()+i);
+                let full = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+                let btn = document.createElement('button');
+                btn.className = 'date-btn flex-shrink-0 w-14 sm:w-16 h-16 sm:h-20 rounded-xl border border-zinc-800 bg-zinc-900/40 flex flex-col items-center justify-center';
+                btn.id = `date-${full}`;
+                btn.onclick = () => selectDate(full);
+                btn.innerHTML = `<span class="text-[8px] sm:text-[9px] text-zinc-500">${i===0?'Сегодня':days[d.getDay()]}</span><span class="text-sm sm:text-base font-bold text-white">${d.getDate()}</span><span class="text-[8px] sm:text-[9px] text-zinc-400">${months[d.getMonth()]}</span>`;
+                container.appendChild(btn);
+                if (i===0) selectDate(full);
+            }
+        }
+        function selectDate(date) {
+            selectedDate = date;
+            document.querySelectorAll('.date-btn').forEach(btn => {
+                btn.classList.remove('border-amber-500','bg-amber-500/20');
+                btn.classList.add('border-zinc-800','bg-zinc-900/40');
+            });
+            let active = document.getElementById(`date-${date}`);
+            if (active) active.classList.add('border-amber-500','bg-amber-500/20');
+            renderTimeGrid(date);
+        }
+        function renderTimeGrid(date) {
+            let grid = document.getElementById('timeGrid');
+            grid.innerHTML = '';
+            selectedTime = '';
+            let booked = getBookedTimes(date);
+            workHours.forEach(h => {
+                let busy = booked.includes(h);
+                let btn = document.createElement('button');
+                btn.className = `time-btn p-1 sm:p-2 rounded-xl text-[10px] sm:text-xs font-bold border ${busy ? 'bg-zinc-800/50 border-zinc-700 text-zinc-500 line-through' : 'bg-zinc-900 border-zinc-800 text-white hover:border-amber-500'}`;
+                btn.innerText = h;
+                if (!busy) btn.onclick = () => selectTime(h);
+                else btn.disabled = true;
+                grid.appendChild(btn);
+            });
+        }
+        function selectTime(t) {
+            selectedTime = t;
+            document.querySelectorAll('.time-btn').forEach(btn => {
+                if (!btn.disabled) {
+                    btn.classList.remove('bg-amber-500','border-amber-500','text-black');
+                    btn.classList.add('bg-zinc-900','border-zinc-800','text-white');
+                }
+            });
+            let active = Array.from(document.querySelectorAll('.time-btn')).find(btn => btn.innerText === t && !btn.disabled);
+            if (active) {
+                active.classList.remove('bg-zinc-900','border-zinc-800','text-white');
+                active.classList.add('bg-amber-500','border-amber-500','text-black');
+            }
+        }
+
+        // ---------- ФУНКЦИЯ ДЛЯ .ICS КАЛЕНДАРЯ ----------
+        function createAndDownloadICS(eventDetails) {
+            // Разбираем дату и время
+            const [year, month, day] = eventDetails.date.split('-');
+            const [hour, minute] = eventDetails.time.split(':');
+            
+            // Дата начала события
+            const startDate = new Date(Date.UTC(year, month-1, day, hour, minute));
+            // Дата окончания (начало + длительность в минутах)
+            const endDate = new Date(startDate.getTime() + eventDetails.duration * 60000);
+            
+            // Форматируем дату для .ics: YYYYMMDDTHHMMSSZ
+            const formatICS = (date) => {
+                return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            };
+            
+            const icsContent = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Status Barbershop//Booking System//RU
+CALSCALE:GREGORIAN
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:${Date.now()}@status-barbershop
+DTSTAMP:${formatICS(new Date())}
+DTSTART:${formatICS(startDate)}
+DTEND:${formatICS(endDate)}
+SUMMARY:${eventDetails.services}
+DESCRIPTION:👤 Клиент: ${eventDetails.name}\\n📞 Контакт: ${eventDetails.contact}\\n✂️ Услуги: ${eventDetails.services}\\n💰 Сумма: ${eventDetails.price} сум
+LOCATION:г. Самарканд, ул. Космонавтов, 12
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+SEQUENCE:0
+BEGIN:VALARM
+TRIGGER:-PT60M
+ACTION:DISPLAY
+DESCRIPTION:Напоминание: через час запись к барберу
+END:VALARM
+END:VEVENT
+END:VCALENDAR`;
+            
+            // Создаём и скачиваем файл
+            const blob = new Blob([icsContent], {type: 'text/calendar;charset=utf-8'});
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.href = url;
+            link.download = `booking_${eventDetails.name}_${eventDetails.date}.ics`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            return true;
+        }
+
+        // ---------- ЗАПИСЬ ----------
+        function submitBooking() {
+            let name = document.getElementById('clientName').value.trim();
+            let contact = document.getElementById('clientContact').value.trim();
+            
+            // Убираем подсветку ошибок
+            document.getElementById('clientName').classList.remove('border-red-500');
+            document.getElementById('clientContact').classList.remove('border-red-500');
+            
+            if (!selectedServices.length) { alert("Выберите услугу"); return; }
+            if (!selectedDate) { alert("Выберите дату"); return; }
+            if (!selectedTime) { alert("Выберите время (нажмите на кнопку с часом)"); return; }
+            if (!name) { 
+                document.getElementById('clientName').classList.add('border-red-500');
+                alert("Введите ваше имя"); 
+                return; 
+            }
+            if (!contact) { 
+                document.getElementById('clientContact').classList.add('border-red-500');
+                alert("Введите контакт (Телефон или Telegram @username)"); 
+                return; 
+            }
+
+            let svcNames = selectedServices.map(s=>s.name).join(' + ');
+            let svcPrice = selectedServices.reduce((s,it)=>s+it.price,0);
+            let totalDuration = selectedServices.reduce((sum, s) => sum + s.duration, 0);
+            let dateObj = new Date(selectedDate);
+            let formattedDate = dateObj.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', weekday: 'short' });
+            let dateTimeString = `${formattedDate} в ${selectedTime}`;
+
+            let booking = {
+                id: Date.now(),
+                date: selectedDate,
+                time: selectedTime,
+                name: name,
+                contact: contact || "не указан",
+                services: selectedServices,
+                totalPrice: svcPrice,
+                createdAt: Date.now()
+            };
+            addBooking(booking);
+            renderTimeGrid(selectedDate);
+
+            document.getElementById('summaryServices').innerHTML = `${svcNames} (${svcPrice.toLocaleString()} сум)`;
+            document.getElementById('summaryDateTime').innerHTML = dateTimeString;
+            document.getElementById('summaryName').innerHTML = name;
+            document.getElementById('summaryContact').innerHTML = contact || "не указан";
+            document.getElementById('successModal').classList.remove('hidden');
+
+            // Отправляем барберу в Telegram
+            let msgToMaster = `✂️ НОВАЯ ЗАПИСЬ\n\nКлиент: ${name}\nКонтакт: ${contact || "нет"}\nУслуги: ${svcNames}\nСумма: ${svcPrice.toLocaleString()} сум\nДата и время: ${dateTimeString}`;
+            let tgLink = `https://t.me/${MASTER_TG}?text=${encodeURIComponent(msgToMaster)}`;
+            window.open(tgLink, '_blank');
+            
+            // 🆕 СОЗДАЁМ .ICS ФАЙЛ ДЛЯ КАЛЕНДАРЯ
+            setTimeout(() => {
+                createAndDownloadICS({
+                    name: name,
+                    contact: contact,
+                    date: selectedDate,
+                    time: selectedTime,
+                    duration: totalDuration,
+                    services: svcNames,
+                    price: svcPrice.toLocaleString()
+                });
+                
+                // Показываем дополнительное уведомление
+                setTimeout(() => {
+                    alert("📅 Файл события скачан! Откройте его, чтобы добавить запись в календарь.");
+                }, 500);
+            }, 1000);
+
+            // Очистка формы
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientContact').value = '';
+            selectedServices = [];
+            document.querySelectorAll('.service-card').forEach(btn => btn.classList.remove('selected'));
+            updateServicesSummary();
+            selectedTime = '';
+        }
+
+        function closeModal() { document.getElementById('successModal').classList.add('hidden'); }
+
+        // ---------- АДМИНКА ----------
+        function showAdminLogin() { document.getElementById('adminLoginModal').classList.remove('hidden'); }
+        function closeAdminLogin() { document.getElementById('adminLoginModal').classList.add('hidden'); }
+        function checkAdminPassword() {
+            if (document.getElementById('adminPassword').value === ADMIN_PASSWORD) {
+                closeAdminLogin();
+                openAdminPanel();
+            } else alert("Неверный пароль");
+            document.getElementById('adminPassword').value = '';
+        }
+        function openAdminPanel() { adminVisible=true; renderAdminPanel(); document.getElementById('adminPanel').classList.remove('hidden'); }
+        function renderAdminPanel() {
+            let container = document.getElementById('adminBookingsList');
+            let bookings = getBookings().sort((a,b)=>a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+            if (!bookings.length) { container.innerHTML = '<div class="text-center text-zinc-500 py-8 text-sm">Нет записей</div>'; return; }
+            let html = '';
+            for (let b of bookings) {
+                let d = new Date(b.date);
+                let formatted = d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'short'});
+                let services = b.services.map(s=>s.name).join(' + ');
+                html += `<div class="bg-zinc-800 p-3 rounded-xl text-xs sm:text-sm">
+                    <div class="flex flex-col sm:flex-row sm:justify-between gap-2">
+                        <div>
+                            <div class="font-bold">${escapeHtml(b.name)}</div>
+                            <div class="text-zinc-400">📞 ${escapeHtml(b.contact)}</div>
+                            <div class="text-amber-400 mt-1">${escapeHtml(services)} (${b.totalPrice.toLocaleString()} сум)</div>
+                            <div class="text-zinc-400">${formatted} в ${b.time}</div>
+                        </div>
+                        <button onclick="deleteBookingWithNotify('${b.id}')" class="text-red-400 text-sm self-start">Удалить</button>
+                    </div>
+                </div>`;
+            }
+            container.innerHTML = html;
+        }
+        function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, m=> m==='&'?'&amp;': m==='<'?'&lt;':'&gt;'); }
+
+        window.deleteBookingWithNotify = function(id) {
+            const bookings = getBookings();
+            const booking = bookings.find(b => b.id == id);
+            if (!booking) return;
+            const dateObj = new Date(booking.date);
+            const formattedDate = dateObj.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', weekday: 'short' });
+            const servicesList = booking.services.map(s => s.name).join(' + ');
+            const cancelMsg = `🔴 Уважаемый(ая) ${booking.name}, ваша запись на ${formattedDate} в ${booking.time} (${servicesList}) ОТМЕНЕНА. Приносим извинения. Свяжитесь с нами для переноса.`;
+
+            if (!confirm(`Отменить запись ${booking.name} на ${booking.date} ${booking.time}?`)) return;
+
+            let clientNotified = false;
+            if (booking.contact && booking.contact !== "не указан") {
+                if (booking.contact.startsWith('@')) {
+                    const username = booking.contact.substring(1);
+                    const link = `https://t.me/${username}?text=${encodeURIComponent(cancelMsg)}`;
+                    if (confirm("Открыть Telegram для отправки клиенту?")) {
+                        window.open(link, '_blank');
+                        clientNotified = true;
+                    }
+                } else if (booking.contact.match(/^\+?\d+$/)) {
+                    navigator.clipboard.writeText(cancelMsg).then(() => {
+                        alert(`Сообщение скопировано. Отправьте клиенту через WhatsApp/SMS:\n${booking.contact}\n\n${cancelMsg}`);
+                        clientNotified = true;
+                    });
+                } else {
+                    navigator.clipboard.writeText(cancelMsg).then(() => {
+                        alert(`Контакт ${booking.contact} не распознан. Сообщение скопировано, отправьте вручную.\n\n${cancelMsg}`);
+                        clientNotified = true;
+                    });
+                }
+            } else {
+                alert("У клиента нет контакта. Уведомление не отправлено.");
+            }
+
+            const newBookings = bookings.filter(b => b.id != id);
+            saveBookings(newBookings);
+            if (selectedDate) renderTimeGrid(selectedDate);
+            if (adminVisible) renderAdminPanel();
+
+            const masterMsg = `❌ ОТМЕНА ЗАПИСИ\nКлиент: ${booking.name}\nДата: ${formattedDate}\nВремя: ${booking.time}\nУслуги: ${servicesList}\nКлиент уведомлён: ${clientNotified ? "Да" : "Нет"}`;
+            if (confirm("Отправить уведомление мастеру в Telegram?")) {
+                window.open(`https://t.me/${MASTER_TG}?text=${encodeURIComponent(masterMsg)}`, '_blank');
+            }
+        };
+
+        function closeAdminPanel() { document.getElementById('adminPanel').classList.add('hidden'); adminVisible=false; }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            generateDates();
+            initServices();
+            updateServicesSummary();
+        });
+    </script>
+</body>
+</html>
